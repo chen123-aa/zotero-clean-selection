@@ -1,0 +1,16 @@
+# macOS & OS clutter
+.DS_Store
+._*
+*__MACOSX*
+
+# Built packages (distributed via GitHub Releases)
+*.xpi
+
+# Dependencies, logs & temp
+node_modules/
+*.log
+tmp/
+
+# IDE & Editor
+.vscode/
+.idea/

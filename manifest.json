@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Clean Selection for Zotero",
+  "version": "1.0.3",
+  "description": "Filter out page headers, footers, figure/table captions, chart labels, and footnotes from cross-page PDF selections before translation.",
+  "author": "chen123-aa",
+  "homepage_url": "https://github.com/chen123-aa/zotero-clean-selection",
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "clean-selection@zotero.local",
+      "update_url": "https://raw.githubusercontent.com/chen123-aa/zotero-clean-selection/main/update.json",
+      "strict_min_version": "7.0",
+      "strict_max_version": "11.*"
+    }
+  }
+}

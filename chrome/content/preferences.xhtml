@@ -1,0 +1,129 @@
+<vbox
+  id="zotero-prefpane-clean-selection"
+  onload="Zotero.CleanSelection?.onPrefsLoad?.(event)"
+  onshowing="Zotero.CleanSelection?.onPrefsLoad?.(event)"
+>
+  <linkset>
+    <html:link rel="localization" href="clean-selection.ftl" />
+  </linkset>
+
+  <vbox class="main-section">
+    <groupbox>
+      <label><html:h2 data-l10n-id="clean-selection-pref-general"></html:h2></label>
+      <checkbox
+        id="clean-selection-enabled"
+        data-l10n-id="clean-selection-pref-enabled"
+        native="true"
+        preference="extensions.zotero.cleanSelection.enabled"
+      />
+      <label
+        data-l10n-id="clean-selection-pref-scope-label"
+        style="margin-top: 6px;"
+      />
+      <radiogroup
+        id="clean-selection-scope"
+        native="true"
+        preference="extensions.zotero.cleanSelection.scope"
+        style="padding-left: 16px;"
+      >
+        <radio
+          value="smart"
+          data-l10n-id="clean-selection-pref-scope-smart"
+        />
+        <radio
+          value="crossPageOnly"
+          data-l10n-id="clean-selection-pref-scope-crosspage"
+        />
+      </radiogroup>
+    </groupbox>
+
+    <groupbox>
+      <label><html:h2 data-l10n-id="clean-selection-pref-filters-title"></html:h2></label>
+      <checkbox
+        id="clean-selection-filterHeaders"
+        data-l10n-id="clean-selection-pref-filter-headers"
+        native="true"
+        preference="extensions.zotero.cleanSelection.filterHeaders"
+      />
+      <checkbox
+        id="clean-selection-filterFooters"
+        data-l10n-id="clean-selection-pref-filter-footers"
+        native="true"
+        preference="extensions.zotero.cleanSelection.filterFooters"
+      />
+      <checkbox
+        id="clean-selection-filterCaptions"
+        data-l10n-id="clean-selection-pref-filter-captions"
+        native="true"
+        preference="extensions.zotero.cleanSelection.filterCaptions"
+      />
+      <checkbox
+        id="clean-selection-filterFigureText"
+        data-l10n-id="clean-selection-pref-filter-figure-text"
+        native="true"
+        preference="extensions.zotero.cleanSelection.filterFigureText"
+      />
+      <checkbox
+        id="clean-selection-filterTables"
+        data-l10n-id="clean-selection-pref-filter-tables"
+        native="true"
+        preference="extensions.zotero.cleanSelection.filterTables"
+      />
+      <checkbox
+        id="clean-selection-filterFootnotes"
+        data-l10n-id="clean-selection-pref-filter-footnotes"
+        native="true"
+        preference="extensions.zotero.cleanSelection.filterFootnotes"
+      />
+    </groupbox>
+
+    <groupbox>
+      <label><html:h2 data-l10n-id="clean-selection-pref-behavior-title"></html:h2></label>
+      <checkbox
+        id="clean-selection-repairHyphens"
+        data-l10n-id="clean-selection-pref-repair-hyphens"
+        native="true"
+        preference="extensions.zotero.cleanSelection.repairHyphens"
+      />
+      <checkbox
+        id="clean-selection-showPopupBadge"
+        data-l10n-id="clean-selection-pref-show-badge"
+        native="true"
+        preference="extensions.zotero.cleanSelection.showPopupBadge"
+      />
+      <checkbox
+        id="clean-selection-cleanNativeAnnotation"
+        data-l10n-id="clean-selection-pref-clean-native"
+        native="true"
+        preference="extensions.zotero.cleanSelection.cleanNativeAnnotation"
+      />
+      <checkbox
+        id="clean-selection-debug"
+        data-l10n-id="clean-selection-pref-debug"
+        native="true"
+        preference="extensions.zotero.cleanSelection.debug"
+      />
+    </groupbox>
+
+    <groupbox>
+      <label><html:h2 data-l10n-id="clean-selection-pref-custom-title"></html:h2></label>
+      <description data-l10n-id="clean-selection-pref-custom-desc" />
+      <html:textarea
+        id="clean-selection-customRegexes"
+        data-l10n-id="clean-selection-pref-custom-input"
+        rows="4"
+        style="width: 100%; margin-top: 4px; font-family: monospace; font-size: 12px; padding: 6px; box-sizing: border-box;"
+      ></html:textarea>
+      <html:div
+        id="clean-selection-regex-status"
+        style="margin-top: 4px; font-size: 11px; min-height: 16px;"
+      ></html:div>
+      <hbox style="margin-top: 8px;">
+        <button
+          id="clean-selection-reset-btn"
+          data-l10n-id="clean-selection-pref-reset"
+        />
+      </hbox>
+    </groupbox>
+  </vbox>
+</vbox>

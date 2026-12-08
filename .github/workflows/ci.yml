@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check bootstrap.js \
+            chrome/content/scripts/filter-engine.js \
+            chrome/content/scripts/reader-hook.js \
+            chrome/content/preferences.js \
+            tests/filter-engine.test.js
+
+      - name: Validate JSON manifests
+        run: |
+          node -e '
+            const fs = require("fs");
+            JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            JSON.parse(fs.readFileSync("update.json", "utf8"));
+            console.log("JSON manifests OK");
+          '
+
+      - name: Run automated tests
+        run: node tests/filter-engine.test.js
+
+      - name: Build and inspect .xpi package
+        run: |
+          sh build.sh
+          unzip -l zotero-clean-selection-*.xpi

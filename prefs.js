@@ -1,0 +1,13 @@
+pref("extensions.zotero.cleanSelection.enabled", true);
+pref("extensions.zotero.cleanSelection.scope", "smart");
+pref("extensions.zotero.cleanSelection.filterHeaders", true);
+pref("extensions.zotero.cleanSelection.filterFooters", true);
+pref("extensions.zotero.cleanSelection.filterCaptions", true);
+pref("extensions.zotero.cleanSelection.filterFigureText", true);
+pref("extensions.zotero.cleanSelection.filterTables", true);
+pref("extensions.zotero.cleanSelection.filterFootnotes", true);
+pref("extensions.zotero.cleanSelection.repairHyphens", true);
+pref("extensions.zotero.cleanSelection.showPopupBadge", true);
+pref("extensions.zotero.cleanSelection.cleanNativeAnnotation", false);
+pref("extensions.zotero.cleanSelection.customRegexes", "");
+pref("extensions.zotero.cleanSelection.debug", false);
